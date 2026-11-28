@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Marionne's Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* General Settings */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            line-height: 1.6;
+            font-family: Arial, Helvetica, sans-serif;
+            background-image: url("heroics-night.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* Typography */
+
+        h2,
+        h3,
+        h4 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        h3 {
+            color: #263f70;
+        }
+
+        h4 {
+            color: #526987;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        blockquote {
+            background: rgba(220, 235, 255, 0.65);
+            border-left: 5px solid #526987;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-style: italic;
+        }
+
+        /* Header */
+
+        .title-bubble {
+            text-align: center;
+            color: darkblue;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 900px;
+            width: 85%;
+            margin: 30px auto;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        /* Navigation Bar */
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px auto;
+        }
+
+        .navbar a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            background: rgba(0, 20, 50, 0.8);
+            padding: 12px 20px;
+            border-radius: 25px;
+            transition:
+                background 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease,
+                outline-offset 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255, 255, 255, 0.25);
+        }
+
+        .navbar a:hover {
+            background: cyan;
+            color: darkblue;
+            transform: translateY(-3px);
+        }
+
+        .navbar a:focus-visible {
+            outline: 3px solid cyan;
+            outline-offset: 4px;
+            background: cyan;
+            color: darkblue;
+        }
+
+        /* Main Content Sections */
+
+        .introduction {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 900px;
+            width: 85%;
+            margin: 20px auto;
+            backdrop-filter: blur(10px);
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .introduction:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .introduction h3 {
+            margin-top: 28px;
+            margin-bottom: 10px;
+        }
+
+        .introduction h4 {
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        .introduction p {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .introduction ul,
+        .introduction ol {
+            padding-left: 25px;
+            margin-bottom: 18px;
+        }
+
+        .introduction li {
+            margin-bottom: 8px;
+        }
+
+        /* About Me Section */
+
+        .about-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .about-header h2 {
+            margin-top: 0;
+        }
+
+        .profile-picture {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 15px;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-picture:hover {
+            transform: scale(1.05);
+        }
+
+        /* YouTube Trailer */
+
+        .trailer-video {
+            display: block;
+            width: 100%;
+            max-width: 560px;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            margin: 20px auto;
+            border: none;
+            border-radius: 15px;
+        }
+
+        /* Skip Navigation Link */
+
+        .skip-link {
+            position: absolute;
+            top: -50px;
+            left: 10px;
+            background: white;
+            color: darkblue;
+            padding: 10px 15px;
+            border-radius: 8px;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            top: 10px;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            color: white;
+            background: rgba(0, 20, 50, 0.85);
+            padding: 20px;
+            margin-top: 30px;
+            border-top: 2px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .footer p {
+            margin: 5px 0;
+        }
+
+        .footer p:last-child {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9em;
+        }
+
+        /* Mobile Layout */
+
+        @media (max-width: 600px) {
+            body {
+                background-attachment: scroll;
+            }
+
+            .title-bubble,
+            .introduction {
+                width: 95%;
+                padding: 18px;
+            }
+
+            .navbar {
+                gap: 8px;
+                padding: 0 10px;
+            }
+
+            .navbar a {
+                padding: 10px 14px;
+                font-size: 14px;
+            }
+
+            .about-header {
+                flex-direction: column-reverse;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .profile-picture {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        /* Reduced Motion Accessibility */
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+
+            .introduction:hover,
+            .navbar a:hover,
+            .profile-picture:hover {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <header id="home">
+        <h1 class="title-bubble">
+            Hello, I am Marionne Christian B. Villanueva
+        </h1>
+    </header>
+
+    <nav class="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#education">Education</a>
+        <a href="#goals">My Goals</a>
+        <a href="#hobbies">Hobbies</a>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+
+        <!-- About Me -->
+
+        <section id="about" class="introduction">
+
+            <div class="about-header">
+                <div>
+                    <h2>About Me</h2>
+
+                    <p>
+                        I am 24 years old and currently residing in Quezon City.
+                        I am taking Bachelor of Technical-Vocational Teacher
+                        Education major in Computer Programming (BTVTED-COMPRO).
+                    </p>
+                </div>
+
+                <img
+                    src="picture.jpg"
+                    alt="A picture of me"
+                    class="profile-picture">
+            </div>
+
+            <h3>My Personality and Interests</h3>
+
+            <p>
+                I consider myself a kind, approachable, and caring person. I always try
+                my best in everything I do, especially when it comes to the people who
+                matter to me. I have a strong interest in technology, video games, anime,
+                and music. I also enjoy watching YouTube videos, writing fictional stories,
+                developing original characters, and creating my own worlds and lore.
+                I find storytelling to be a great way to express my creativity and imagination.
+            </p>
+
+            <h3>My Academic Journey</h3>
+
+            <p>
+                I chose Bachelor of Technical-Vocational Teacher Education major in
+                Computer Programming (BTVTED-COMPRO) because of my interest in both
+                programming and teaching. Initially, I wanted to learn how to program
+                and eventually create my own games. However, as I explored my teacher
+                education course and experienced what it means to pursue teaching,
+                I gradually developed an appreciation for the profession.
+            </p>
+
+            <p>
+                I realized that I wanted to develop my technical skills while also
+                learning how to share my knowledge with others. What I find most
+                appealing about becoming a teacher is the opportunity to help students
+                grow. I want to help them understand difficult lessons, but I also want
+                to guide them toward paths that will benefit their future. More
+                importantly, I hope to help them build confidence, believe in their own
+                abilities, and learn to trust themselves. I believe that teaching goes
+                beyond sharing knowledge; it also means inspiring and guiding students
+                as they discover their own potential.
+            </p>
+
+            <h4>My College Experiences</h4>
+
+            <p>
+                One of my memorable experiences in college was the 48th CIE Week,
+                held from October 24–30. Although I didn't get the chance to participate
+                in the actual events, I still enjoyed watching the Valorant Tournament.
+                What made the experience particularly memorable was hearing everyone
+                cheer for the players from the other room. The excitement and enthusiasm
+                of the crowd made watching the matches enjoyable, even as a spectator.
+                It was a fun experience that allowed me to appreciate the sense of
+                community and school spirit within our college.
+            </p>
+
+            <h3>Lessons I've learned</h3>
+
+            <p>
+                One of the biggest lessons I've learned in life is that making mistakes
+                is perfectly normal. We shouldn't let our mistakes discourage us too
+                much or allow them to define us. Instead, we should learn from them and
+                use those experiences to become better versions of ourselves. I believe
+                that sometimes taking the wrong path can lead us to unexpected ideas
+                and opportunities. After all, life doesn't always have to follow a
+                straight road. Sometimes, finding your own path is what makes the
+                journey worthwhile.
+            </p>
+
+            <blockquote>
+                "I like going the wrong way, you get better ideas that way. Make your
+                own path... Even if your path leads to nothing, at least you'll get
+                some exercise out of it."<br>
+                <cite>— Gerson Boom, Deltarune</cite>
+            </blockquote>
+
+            <h3>My Personal Challenges</h3>
+
+            <p>
+                Like everyone else, I have personal weaknesses and challenges that I
+                continue to work on. One of these is managing my time. Sometimes, I
+                become so focused on one task that I lose track of time and end up
+                spending hours on it, even when I have other things planned.
+            </p>
+
+            <p>
+                I also tend to overthink my mistakes, both those I have already made
+                and those I worry I might make in the future. This sometimes affects
+                my confidence and makes me doubt my own abilities. I recognize that
+                my self-esteem can influence how I see myself and how confidently
+                I approach different situations.
+            </p>
+
+            <p>
+                I have also learned to become more comfortable expressing my opinions,
+                even when others disagree with me. I understand that I cannot control
+                how people react to my thoughts. What I value more is having an honest
+                discussion and understanding why someone disagrees rather than simply
+                being judged for expressing what I think.
+            </p>
+
+            <p>
+                These are things I am still working on. I know I won't overcome every
+                challenge immediately, but I hope to become better at managing my time,
+                trusting myself, learning from mistakes, and expressing my boundaries.
+            </p>
+
+        </section>
+
+        <!-- Education -->
+
+        <section id="education" class="introduction">
+
+            <h2>My Education</h2>
+
+            <h3>College</h3>
+
+            <p>Technological University of the Philippines (TUP)</p>
+
+            <p>
+                Bachelor of Technical-Vocational Teacher Education
+                major in Computer Programming (BTVTED-COMPRO)
+            </p>
+
+            <h3>Senior High School</h3>
+
+            <p>Manuel A. Roxas High School</p>
+            <p>General Academic Strand (GAS)</p>
+
+            <h3>Junior High School</h3>
+
+            <p>Manuel A. Roxas High School</p>
+
+            <h3>Elementary School</h3>
+
+            <p>General Roxas Elementary School</p>
+
+        </section>
+
+        <!-- Goals and Aspirations -->
+
+        <section id="goals" class="introduction">
+
+            <h2>My Goals and Aspirations</h2>
+
+            <p>
+                One of my goals is to develop my own video game, particularly a
+                first-person shooter (FPS). I have always been interested in video
+                games, and I hope to use the programming skills I have learned to
+                create a game of my own. I want to turn my ideas into something that
+                other people can experience and enjoy.
+            </p>
+
+            <p>
+                At the same time, I also plan to pursue a career in teaching. After
+                graduating, I hope to find a teaching position where I can share my
+                knowledge, help students understand what they are learning, and
+                encourage them to develop their own skills and abilities.
+            </p>
+
+            <p>
+                I want to continue growing in both fields, combining my passion for
+                technology and game development with my desire to teach and help others.
+            </p>
+
+        </section>
+
+        <!-- Hobbies -->
+
+        <section id="hobbies" class="introduction">
+
+            <h2>My Hobbies</h2>
+
+            <p>
+                I enjoy playing video games, particularly games that challenge my
+                skills and allow me to explore different worlds.
+            </p>
+
+            <p>
+                I also enjoy watching anime, listening to music, and watching
+                YouTube videos during my free time.
+            </p>
+
+            <p>
+                Another hobby of mine is writing fictional stories, developing
+                original characters, and creating my own worlds and lore. I find
+                it enjoyable to bring my ideas to life through storytelling.
+            </p>
+
+            <h3>Friendship Tale</h3>
+
+            <p>
+                Friendship Tale is an original Gacha Club series that I worked
+                on around six years ago. Although it is an older project, it
+                remains one of my creative endeavors that I am particularly
+                fond of. I shared the series through YouTube and also wrote
+                its transcript on Wattpad. The trailer below offers a glimpse
+                into the project and its earlier version.
+            </p>
+
+            <h4>Friendship Tale — Season 1 Trailer</h4>
+
+            <iframe
+                class="trailer-video"
+                width="560"
+                height="315"
+                src="https://www.youtube.com/embed/2eSK-q-pX4E?si=ULYWhJdsWgONjIIY"
+                title="YouTube video player"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer class="footer">
+        <p>© 2026 Marionne Christian B. Villanueva. All rights reserved.</p>
+        <p>Made with HTML and creativity.</p>
+    </footer>
+
+</body>
+
+</html>
